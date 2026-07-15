@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Task Timer</title>
+<meta name="description" content="Track your work as it happens. No reconstruction later." />
+
+<!-- App-like install metadata. When opened as a saved file and installed via
+     your browser's "Install as app" / "Create shortcut" / "Add to Home
+     Screen" feature, this gives the resulting icon a proper name, theme
+     color, and artwork instead of a generic blank-page icon. -->
+<meta name="theme-color" content="#0A0A0A" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Task Timer" />
+<meta name="mobile-web-app-capable" content="yes" />
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%230A0A0A'/%3E%3Ccircle%20cx='50'%20cy='55'%20r='30'%20fill='none'%20stroke='%23D7263D'%20stroke-width='7'/%3E%3Cline%20x1='50'%20y1='55'%20x2='50'%20y2='34'%20stroke='%23F5F5F2'%20stroke-width='6'%20stroke-linecap='round'/%3E%3Cline%20x1='50'%20y1='55'%20x2='66'%20y2='55'%20stroke='%23F5F5F2'%20stroke-width='6'%20stroke-linecap='round'/%3E%3Crect%20x='41'%20y='10'%20width='18'%20height='11'%20rx='3'%20fill='%23D7263D'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%230A0A0A'/%3E%3Ccircle%20cx='50'%20cy='55'%20r='30'%20fill='none'%20stroke='%23D7263D'%20stroke-width='7'/%3E%3Cline%20x1='50'%20y1='55'%20x2='50'%20y2='34'%20stroke='%23F5F5F2'%20stroke-width='6'%20stroke-linecap='round'/%3E%3Cline%20x1='50'%20y1='55'%20x2='66'%20y2='55'%20stroke='%23F5F5F2'%20stroke-width='6'%20stroke-linecap='round'/%3E%3Crect%20x='41'%20y='10'%20width='18'%20height='11'%20rx='3'%20fill='%23D7263D'/%3E%3C/svg%3E" />
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Task%20Timer%22%2C%22short_name%22%3A%22Task%20Timer%22%2C%22description%22%3A%22Track%20your%20work%20as%20it%20happens.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230A0A0A%22%2C%22theme_color%22%3A%22%230A0A0A%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2527%2520viewBox%253D%25270%25200%2520100%2520100%2527%253E%253Crect%2520width%253D%2527100%2527%2520height%253D%2527100%2527%2520rx%253D%252720%2527%2520fill%253D%2527%25230A0A0A%2527%252F%253E%253Ccircle%2520cx%253D%252750%2527%2520cy%253D%252755%2527%2520r%253D%252730%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D7263D%2527%2520stroke-width%253D%25277%2527%252F%253E%253Cline%2520x1%253D%252750%2527%2520y1%253D%252755%2527%2520x2%253D%252750%2527%2520y2%253D%252734%2527%2520stroke%253D%2527%2523F5F5F2%2527%2520stroke-width%253D%25276%2527%2520stroke-linecap%253D%2527round%2527%252F%253E%253Cline%2520x1%253D%252750%2527%2520y1%253D%252755%2527%2520x2%253D%252766%2527%2520y2%253D%252755%2527%2520stroke%253D%2527%2523F5F5F2%2527%2520stroke-width%253D%25276%2527%2520stroke-linecap%253D%2527round%2527%252F%253E%253Crect%2520x%253D%252741%2527%2520y%253D%252710%2527%2520width%253D%252718%2527%2520height%253D%252711%2527%2520rx%253D%25273%2527%2520fill%253D%2527%2523D7263D%2527%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D" />
+
+<style>
+  #app-root {
+    --black: #0A0A0A;
+    --panel: #141414;
+    --panel-2: #1B1B1B;
+    --hairline: #2B2B2B;
+    --white: #F5F5F2;
+    --gray: #8C8C88;
+    --red: #D7263D;
+    --red-dim: rgba(215,38,61,0.14);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--black);
+    color: var(--white);
+  }
+  #app-root * { box-sizing: border-box; }
+
+  .pt-shell {
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .pt-icon { flex-shrink: 0; display: block; }
+
+  .pt-header {
+    padding: 28px 28px 22px;
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+  }
+  .pt-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .pt-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--white);
+  }
+  .pt-sub {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 6px;
+    letter-spacing: 0.2px;
+  }
+  .pt-redbar {
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 56px; height: 2px;
+    background: var(--red);
+  }
+
+  .pt-body { padding: 26px 28px 28px; }
+
+  #task-input {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    color: var(--white);
+    padding: 13px 14px;
+    font-size: 14px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    font-family: inherit;
+    letter-spacing: 0.2px;
+    transition: border-color 0.2s;
+  }
+  #task-input::placeholder { color: #5c5c58; }
+  #task-input:focus { outline: none; border-color: var(--red); }
+
+  /* ---- Custom category select ---- */
+  .pt-select {
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .pt-select-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    color: var(--white);
+    padding: 12px 14px;
+    font-size: 13px;
+    border-radius: 2px;
+    font-family: inherit;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    text-align: left;
+  }
+  .pt-select-btn:hover { border-color: #3a3a3a; }
+  .pt-select-btn:focus { outline: none; border-color: var(--red); }
+  .pt-select-btn.pt-select-error { border-color: var(--red); }
+  .pt-select-icon { color: var(--gray); display: flex; }
+  .pt-select-btn.has-value .pt-select-icon { color: var(--red); }
+  .pt-select-label { flex: 1; color: var(--gray); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pt-select-btn.has-value .pt-select-label { color: var(--white); }
+  .pt-select-chevron { color: var(--gray); display: flex; transition: transform 0.15s; }
+  .pt-select.open .pt-select-chevron { transform: rotate(180deg); }
+
+  .pt-select-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0; right: 0;
+    background: var(--panel-2);
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 30;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .pt-select.open .pt-select-panel { display: block; }
+  .pt-select-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--white);
+    letter-spacing: 0.2px;
+    cursor: pointer;
+  }
+  .pt-select-option .pt-icon { color: var(--gray); }
+  .pt-select-option:hover { background: rgba(255,255,255,0.04); }
+  .pt-select-option:hover .pt-icon { color: var(--red); }
+  .pt-select-option.selected { background: var(--red-dim); }
+  .pt-select-option.selected .pt-icon { color: var(--red); }
+  .pt-select-option + .pt-select-option { border-top: 1px solid var(--hairline); }
+
+  .pt-cat-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--red);
+    background: var(--red-dim);
+    border: 1px solid var(--red);
+    padding: 2px 8px 2px 6px;
+    border-radius: 2px;
+    margin-bottom: 4px;
+  }
+  .pt-cat-tag .pt-icon { width: 12px; height: 12px; }
+
+  #start-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    padding: 14px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  #start-btn:hover { background: var(--red); color: var(--white); }
+
+  /* ---- Manual entry ---- */
+  .pt-manual-toggle {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 12px 0 0;
+    font-family: inherit;
+  }
+  .pt-manual-toggle:hover { color: var(--red); }
+  .pt-manual-panel {
+    display: none;
+    margin-top: 14px;
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+  }
+  .pt-manual-panel.open { display: block; }
+  .pt-manual-row { display: flex; gap: 10px; margin-bottom: 10px; }
+  .pt-manual-row:last-of-type { margin-bottom: 0; }
+  .pt-manual-field { flex: 1; min-width: 0; }
+  .pt-manual-field label {
+    display: block; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 5px;
+  }
+  .pt-manual-field select,
+  .pt-manual-field input[type="text"],
+  .pt-manual-field input[type="date"],
+  .pt-manual-field input[type="time"] {
+    width: 100%;
+    background: var(--black);
+    border: 1px solid var(--hairline);
+    color: var(--white);
+    padding: 9px 10px;
+    font-size: 12px;
+    border-radius: 2px;
+    font-family: inherit;
+  }
+  .pt-manual-field select:focus,
+  .pt-manual-field input:focus { outline: none; border-color: var(--red); }
+  .pt-manual-field input[type="date"]::-webkit-calendar-picker-indicator,
+  .pt-manual-field input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
+  .pt-manual-error {
+    font-size: 10px; color: var(--red); margin: 8px 0 2px; min-height: 12px; letter-spacing: 0.3px;
+  }
+  .pt-manual-actions { display: flex; gap: 8px; margin-top: 6px; }
+  #manual-add-btn {
+    flex: 1; background: var(--white); color: var(--black); border: none;
+    padding: 11px; border-radius: 2px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit;
+  }
+  #manual-add-btn:hover { background: var(--red); color: var(--white); }
+  #manual-add-btn:disabled { background: var(--panel-2); color: var(--gray); cursor: not-allowed; }
+  #manual-cancel-btn {
+    background: transparent; border: 1px solid var(--hairline); color: var(--gray);
+    padding: 11px 16px; border-radius: 2px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: inherit;
+  }
+  #manual-cancel-btn:hover { border-color: var(--red); color: var(--red); }
+
+  #running-state {
+    display: none;
+    text-align: center;
+    padding: 26px 20px;
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    position: relative;
+  }
+  #running-task {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+  }
+  #timer-display {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 3px;
+  }
+  .pt-timer-underline {
+    width: 40px; height: 2px; background: var(--red);
+    margin: 10px auto 0;
+  }
+  #start-time-label-wrap {
+    font-size: 10px; color: var(--gray); margin-top: 10px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  #start-time-label { color: var(--gray); }
+
+  .pt-reminder-row {
+    margin-top: 16px; font-size: 10px; color: var(--gray);
+    letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .pt-reminder-row .pt-icon { width: 13px; height: 13px; color: var(--gray); }
+  #reminder-select {
+    font-size: 11px; padding: 4px 6px; border-radius: 2px;
+    border: 1px solid var(--hairline); background: var(--black); color: var(--white);
+    margin-left: 6px; font-family: inherit; text-transform: none; letter-spacing: 0;
+  }
+  .pt-notif-hint {
+    font-size: 9px; color: #5c5c58; margin-top: 6px; letter-spacing: 0.3px;
+  }
+
+  #stop-btn {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 11px 30px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  #stop-btn:hover { background: #b81f34; }
+
+  #reminder-banner {
+    display: none;
+    margin-top: 14px;
+    background: var(--red-dim);
+    border: 1px solid var(--red);
+    border-radius: 2px;
+    padding: 16px;
+    text-align: center;
+  }
+  #reminder-banner .rb-title {
+    font-size: 12px; font-weight: 700; color: var(--white);
+    letter-spacing: 1px; text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  #reminder-banner .rb-title .pt-icon { color: var(--red); width: 16px; height: 16px; }
+  #reminder-msg { font-size: 12px; color: var(--gray); margin-top: 4px; }
+  #reminder-stop-btn {
+    background: var(--red); color: var(--white); border: none;
+    padding: 8px 16px; border-radius: 2px; font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  #reminder-snooze-btn {
+    background: transparent; border: 1px solid var(--gray); color: var(--white);
+    padding: 8px 16px; border-radius: 2px; font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  .pt-section-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 30px 0 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+  }
+  .pt-section-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white);
+  }
+  .pt-section-title .pt-date { color: var(--gray); font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 4px;}
+  #today-total-wrap { font-size: 12px; font-weight: 700; color: var(--red); letter-spacing: 0.5px; }
+
+  #log-list { border: 1px solid var(--hairline); border-radius: 2px; overflow: hidden; }
+  .pt-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 14px; font-size: 13px; border-bottom: 1px solid var(--hairline);
+    background: var(--black);
+  }
+  .pt-row.alt { background: var(--panel); }
+  .pt-row-task { font-weight: 600; color: var(--white); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pt-row-cat { font-size: 9px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--red); margin-bottom: 2px; }
+  .pt-row-time { font-size: 10.5px; color: var(--gray); margin-top: 3px; letter-spacing: 0.3px; }
+  .pt-row-dur { font-weight: 700; color: var(--red); margin-left: 10px; white-space: nowrap; font-family: 'Courier New', monospace; font-size: 12px; }
+  .pt-del-btn {
+    margin-left: 10px; background: none; border: none; color: var(--gray); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 2px;
+  }
+  .pt-del-btn:hover { color: var(--red); }
+
+  .pt-row.pt-row-editing { align-items: flex-start; background: var(--panel-2); }
+  .pt-edit-form { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .pt-edit-form select.pt-edit-category,
+  .pt-edit-form input.pt-edit-task {
+    width: 100%; background: var(--black); border: 1px solid var(--hairline); color: var(--white);
+    padding: 8px 10px; font-size: 12px; border-radius: 2px; font-family: inherit;
+  }
+  .pt-edit-form select.pt-edit-category:focus,
+  .pt-edit-form input.pt-edit-task:focus { outline: none; border-color: var(--red); }
+  .pt-edit-meta { font-size: 10.5px; color: var(--gray); letter-spacing: 0.3px; }
+  .pt-edit-row { display: flex; gap: 10px; }
+  .pt-edit-time-field { flex: 1; min-width: 0; }
+  .pt-edit-time-field label {
+    display: block; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 4px;
+  }
+  .pt-edit-time-field input[type="time"] {
+    width: 100%; background: var(--black); border: 1px solid var(--hairline); color: var(--white);
+    padding: 8px 10px; font-size: 12px; border-radius: 2px; font-family: inherit;
+  }
+  .pt-edit-time-field input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
+  .pt-edit-time-field input[type="time"]:focus { outline: none; border-color: var(--red); }
+  .pt-edit-error { font-size: 10px; color: var(--red); min-height: 12px; letter-spacing: 0.3px; }
+  .pt-edit-actions { display: flex; gap: 8px; margin-top: 2px; }
+  .pt-edit-save {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--white); color: var(--black); border: none;
+    padding: 8px 14px; border-radius: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer; font-family: inherit;
+  }
+  .pt-edit-save:hover { background: var(--red); color: var(--white); }
+  .pt-edit-cancel {
+    background: transparent; border: 1px solid var(--hairline); color: var(--gray);
+    padding: 8px 14px; border-radius: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer; font-family: inherit;
+  }
+  .pt-edit-cancel:hover { border-color: var(--red); color: var(--red); }
+
+  #empty-state {
+    text-align: center; padding: 30px; color: var(--gray); font-size: 12px;
+    border: 1px dashed var(--hairline); letter-spacing: 0.3px;
+  }
+
+  .pt-actions { margin-top: 16px; display: flex; gap: 8px; }
+  #copy-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+    background: transparent; border: 1px solid var(--hairline); color: var(--white);
+    padding: 10px; border-radius: 2px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+  }
+  #copy-btn:hover { border-color: var(--red); color: var(--red); }
+  #clear-btn {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    background: transparent; border: 1px solid var(--hairline); color: var(--gray);
+    padding: 10px 14px; border-radius: 2px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+  }
+  #clear-btn:hover { color: var(--red); border-color: var(--red); }
+  #copy-confirm { font-size: 10px; color: var(--red); margin-top: 8px; display: none; letter-spacing: 1px; text-transform: uppercase; }
+
+  #history-select {
+    font-size: 11px; padding: 6px 8px; border-radius: 2px; border: 1px solid var(--hairline);
+    background: var(--black); color: var(--white); font-family: inherit;
+  }
+  #history-total { font-size: 11px; color: var(--red); font-weight: 700; margin-bottom: 8px; display: none; letter-spacing: 0.5px; }
+  #history-list { border: 1px solid var(--hairline); border-radius: 2px; overflow: hidden; display: none; }
+  #history-empty { font-size: 11px; color: var(--gray); text-align: center; padding: 16px; display: none; letter-spacing: 0.3px; }
+
+  #trash-list { border: 1px solid var(--hairline); border-radius: 2px; overflow: hidden; display: none; }
+  #trash-empty { font-size: 11px; color: var(--gray); text-align: center; padding: 16px; letter-spacing: 0.3px; border: 1px dashed var(--hairline); }
+  #empty-trash-btn { display: none; }
+  .restore-btn:hover { color: var(--red); }
+
+  .pt-export-row { display: flex; gap: 10px; margin-bottom: 10px; }
+  .pt-export-field { flex: 1; }
+  .pt-export-field label {
+    display: block; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 5px;
+  }
+  .pt-export-field input[type="date"] {
+    width: 100%; background: var(--panel); border: 1px solid var(--hairline); color: var(--white);
+    padding: 9px 10px; font-size: 12px; border-radius: 2px; font-family: inherit;
+  }
+  .pt-export-field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
+
+  .pt-export-presets { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .pt-preset-btn {
+    background: transparent; border: 1px solid var(--hairline); color: var(--gray);
+    padding: 6px 12px; border-radius: 2px; font-size: 10px; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer; font-family: inherit;
+  }
+  .pt-preset-btn:hover, .pt-preset-btn.active { border-color: var(--red); color: var(--red); }
+
+  #export-btn {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--red); color: var(--white); border: none;
+    padding: 13px; border-radius: 2px; font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: inherit;
+  }
+  #export-btn:hover { background: #b81f34; }
+  #export-btn:disabled { background: var(--panel); color: var(--gray); cursor: not-allowed; }
+  #export-status { font-size: 10px; color: var(--gray); margin-top: 10px; text-align: center; letter-spacing: 0.5px; min-height: 12px; }
+
+  /* ---- Category breakdown (donut chart) ---- */
+  .pt-toggle { display: flex; gap: 6px; }
+  .pt-toggle-btn {
+    background: transparent; border: 1px solid var(--hairline); color: var(--gray);
+    padding: 5px 12px; border-radius: 2px; font-size: 10px; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer; font-family: inherit;
+  }
+  .pt-toggle-btn:hover { border-color: var(--red); color: var(--red); }
+  .pt-toggle-btn.active { border-color: var(--red); color: var(--red); background: var(--red-dim); }
+
+  .pt-breakdown-chart { display: flex; align-items: center; gap: 30px; padding: 4px 0 2px; }
+  .pt-donut-wrap { position: relative; width: 160px; height: 160px; flex-shrink: 0; }
+  .pt-donut-wrap svg { width: 100%; height: 100%; }
+  .pt-donut-seg { transition: opacity 0.15s; }
+  .pt-donut-wrap.has-hover .pt-donut-seg { opacity: 0.35; }
+  .pt-donut-wrap.has-hover .pt-donut-seg.hovered { opacity: 1; }
+  .pt-donut-center {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; pointer-events: none;
+  }
+  .pt-donut-total {
+    font-size: 19px; font-weight: 700; color: var(--white);
+    font-family: 'Courier New', monospace; letter-spacing: 0.5px;
+  }
+  .pt-donut-label { font-size: 9px; color: var(--gray); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+  .pt-legend { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .pt-legend-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--white); cursor: default; }
+  .pt-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .pt-legend-row .pt-icon { color: var(--gray); width: 14px; height: 14px; flex-shrink: 0; }
+  .pt-legend-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0.2px; }
+  .pt-legend-pct { color: var(--gray); font-size: 10.5px; width: 32px; text-align: right; flex-shrink: 0; }
+  .pt-legend-hours { color: var(--red); font-weight: 700; font-size: 11px; font-family: 'Courier New', monospace; width: 54px; text-align: right; flex-shrink: 0; }
+
+  .pt-breakdown-empty {
+    text-align: center; padding: 30px; color: var(--gray); font-size: 12px;
+    border: 1px dashed var(--hairline); letter-spacing: 0.3px;
+  }
+
+  @media (max-width: 420px) {
+    .pt-breakdown-chart { flex-direction: column; }
+    .pt-legend { width: 100%; }
+    .pt-manual-row { flex-wrap: wrap; }
+    .pt-edit-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app-root">
+ <div class="pt-shell">
+  <div class="pt-header">
+    <div class="pt-eyebrow">Workday Companion</div>
+    <div class="pt-title">Task Timer</div>
+    <div class="pt-sub">Track your work as it happens. No reconstruction later.</div>
+    <div class="pt-redbar"></div>
+  </div>
+
+  <div class="pt-body">
+
+    <div id="active-section">
+      <div id="idle-state">
+
+        <div class="pt-select" id="category-select-wrap">
+          <button type="button" id="category-select-btn" class="pt-select-btn" aria-haspopup="listbox">
+            <span class="pt-select-icon" id="category-select-icon"></span>
+            <span class="pt-select-label" id="category-select-label">Select a category...</span>
+            <span class="pt-select-chevron" id="category-select-chevron"></span>
+          </button>
+          <div class="pt-select-panel" id="category-select-panel" role="listbox"></div>
+        </div>
+        <select id="category-select" style="display:none">
+          <option value="" disabled selected>Select a category...</option>
+          <option value="Email Management">Email Management</option>
+          <option value="B2B Outreach">B2B Outreach</option>
+          <option value="Addiction Outreach">Addiction Outreach</option>
+          <option value="Social Media Content">Social Media Content</option>
+          <option value="Social Media Outreach">Social Media Outreach</option>
+          <option value="Affiliate Program">Affiliate Program</option>
+          <option value="Administrative / Operations">Administrative / Operations</option>
+        </select>
+
+        <input id="task-input" type="text" placeholder="Task description..." />
+        <button id="start-btn"><span class="pt-icon-slot" data-icon="play"></span><span>Start</span></button>
+
+        <button type="button" id="manual-entry-toggle" class="pt-manual-toggle">+ Add entry manually</button>
+        <div id="manual-entry-panel" class="pt-manual-panel">
+          <div class="pt-manual-row">
+            <div class="pt-manual-field">
+              <label>Category</label>
+              <select id="manual-category-select"></select>
+            </div>
+          </div>
+          <div class="pt-manual-row">
+            <div class="pt-manual-field">
+              <label>Task description</label>
+              <input type="text" id="manual-task-input" placeholder="Task description..." />
+            </div>
+          </div>
+          <div class="pt-manual-row">
+            <div class="pt-manual-field">
+              <label>Date</label>
+              <input type="date" id="manual-date-input" />
+            </div>
+            <div class="pt-manual-field">
+              <label>Start</label>
+              <input type="time" id="manual-start-input" />
+            </div>
+            <div class="pt-manual-field">
+              <label>End</label>
+              <input type="time" id="manual-end-input" />
+            </div>
+          </div>
+          <div class="pt-manual-error" id="manual-error"></div>
+          <div class="pt-manual-actions">
+            <button type="button" id="manual-add-btn">Add Entry</button>
+            <button type="button" id="manual-cancel-btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="running-state">
+        <div class="pt-cat-tag" id="running-cat"><span class="pt-icon-slot" data-icon="" data-size="12"></span><span id="running-cat-label"></span></div>
+        <div id="running-task"></div>
+        <div id="timer-display">00:00:00</div>
+        <div class="pt-timer-underline"></div>
+        <div id="start-time-label-wrap">started <span id="start-time-label"></span></div>
+        <div class="pt-reminder-row">
+          <span class="pt-icon-slot" data-icon="bell"></span>
+          Remind me after
+          <select id="reminder-select">
+            <option value="0">Off</option>
+            <option value="15">15 min</option>
+            <option value="30" selected>30 min</option>
+            <option value="60">1 hr</option>
+            <option value="120">2 hr</option>
+          </select>
+        </div>
+        <div class="pt-notif-hint">Allow notifications when prompted to get reminders on other tabs.</div>
+        <button id="stop-btn"><span class="pt-icon-slot" data-icon="square"></span><span>Stop</span></button>
+      </div>
+
+      <div id="reminder-banner">
+        <div class="rb-title"><span class="pt-icon-slot" data-icon="bell"></span><span>Still working on this?</span></div>
+        <div id="reminder-msg"></div>
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:center;">
+          <button id="reminder-stop-btn"><span class="pt-icon-slot" data-icon="square" data-size="13"></span><span>Stop timer</span></button>
+          <button id="reminder-snooze-btn"><span>Still on it</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-section-head">
+      <div class="pt-section-title">Today's Log <span class="pt-date" id="today-label"></span></div>
+      <div id="today-total-wrap">Total <span id="today-total">0m</span></div>
+    </div>
+
+    <div id="log-list"></div>
+    <div id="empty-state">No tasks logged yet today. Start your first one above.</div>
+
+    <div class="pt-actions">
+      <button id="copy-btn"><span class="pt-icon-slot" data-icon="copy" data-size="15"></span><span>Copy today's log</span></button>
+      <button id="clear-btn"><span class="pt-icon-slot" data-icon="trash" data-size="15"></span><span>Clear</span></button>
+    </div>
+    <div id="copy-confirm">Copied</div>
+
+    <div class="pt-section-head" style="margin-top:26px;">
+      <div class="pt-section-title">Breakdown</div>
+      <div class="pt-toggle" id="breakdown-toggle">
+        <button class="pt-toggle-btn active" data-range="daily" type="button">Daily</button>
+        <button class="pt-toggle-btn" data-range="weekly" type="button">Weekly</button>
+      </div>
+    </div>
+    <div class="pt-breakdown-chart" id="breakdown-chart">
+      <div class="pt-donut-wrap" id="breakdown-donut-wrap">
+        <svg id="breakdown-donut" viewBox="0 0 200 200"></svg>
+        <div class="pt-donut-center">
+          <div class="pt-donut-total" id="breakdown-total">0m</div>
+          <div class="pt-donut-label" id="breakdown-period-label">Today</div>
+        </div>
+      </div>
+      <div class="pt-legend" id="breakdown-legend"></div>
+    </div>
+    <div id="breakdown-empty" class="pt-breakdown-empty" style="display:none;">No hours logged yet for this period.</div>
+
+    <div class="pt-section-head" style="margin-top:26px;">
+      <div class="pt-section-title">Archive</div>
+      <select id="history-select">
+        <option value="">Select a date...</option>
+      </select>
+    </div>
+    <div id="history-total"></div>
+    <div id="history-list"></div>
+    <div id="history-empty">No entries logged that day.</div>
+
+    <div class="pt-section-head" style="margin-top:26px;">
+      <div class="pt-section-title">Trash <span class="pt-date" id="trash-count"></span></div>
+      <button type="button" id="empty-trash-btn" class="pt-preset-btn">Empty Trash</button>
+    </div>
+    <div id="trash-list"></div>
+    <div id="trash-empty">Deleted entries land here and can be restored for 30 days.</div>
+
+    <div class="pt-section-head" style="margin-top:26px;">
+      <div class="pt-section-title">Export</div>
+    </div>
+    <div class="pt-export-row">
+      <div class="pt-export-field">
+        <label>From</label>
+        <input type="date" id="export-start" />
+      </div>
+      <div class="pt-export-field">
+        <label>To</label>
+        <input type="date" id="export-end" />
+      </div>
+    </div>
+    <div class="pt-export-presets">
+      <button class="pt-preset-btn" data-preset="today">Today</button>
+      <button class="pt-preset-btn" data-preset="week">This week</button>
+      <button class="pt-preset-btn" data-preset="month">This month</button>
+      <button class="pt-preset-btn" data-preset="year">This year</button>
+    </div>
+    <button id="export-btn"><span class="pt-icon-slot" data-icon="download"></span><span>Download Excel</span></button>
+    <div id="export-status"></div>
+  </div>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+
+<script>
+(function() {
+  /* ---------------------------------------------------------------
+   * Thin-line icon set (Lucide-style paths). All icons inherit
+   * currentColor so they pick up theme colors automatically.
+   * ------------------------------------------------------------- */
+  const ICONS = {
+    mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    briefcase: '<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    square: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+    copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+    chevronDown: '<path d="m6 9 6 6 6-6"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    restore: '<path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/>'
+  };
+
+  function svgIcon(name, size) {
+    size = size || 18;
+    const body = ICONS[name] || '';
+    return '<svg class="pt-icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + body + '</svg>';
+  }
+
+  // Fill any static icon slots declared in the markup via data-icon.
+  document.querySelectorAll('.pt-icon-slot').forEach(function(el) {
+    const name = el.getAttribute('data-icon');
+    if (!name) return;
+    const size = parseInt(el.getAttribute('data-size')) || 18;
+    el.innerHTML = svgIcon(name, size);
+    el.style.display = 'inline-flex';
+  });
+
+  const CATEGORY_META = {
+    'Email Management': 'mail',
+    'B2B Outreach': 'link',
+    'Addiction Outreach': 'activity',
+    'Social Media Content': 'image',
+    'Social Media Outreach': 'globe',
+    'Affiliate Program': 'briefcase',
+    'Administrative / Operations': 'settings'
+  };
+
+  // Fixed per-category color so a category is always the same color on the
+  // chart, day to day — consistency matters more than variety here.
+  const CATEGORY_COLORS = {
+    'Email Management': '#D7263D',
+    'B2B Outreach': '#E8828E',
+    'Addiction Outreach': '#8C2430',
+    'Social Media Content': '#F5F5F2',
+    'Social Media Outreach': '#C7C7C2',
+    'Affiliate Program': '#8C8C88',
+    'Administrative / Operations': '#4A4A47',
+    'Uncategorized': '#5c5c58'
+  };
+
+  const dateKey = () => {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  };
+  const todayLabel = () => {
+    const d = new Date();
+    return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  };
+  const fmtTime = (ts) => new Date(ts).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  const fmtDuration = (ms) => {
+    const totalMin = Math.round(ms / 60000);
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    if (h > 0) return h + 'h ' + m + 'm';
+    return m + 'm';
+  };
+  const fmtStopwatch = (ms) => {
+    const totalSec = Math.floor(ms / 1000);
+    const h = String(Math.floor(totalSec/3600)).padStart(2,'0');
+    const m = String(Math.floor((totalSec%3600)/60)).padStart(2,'0');
+    const s = String(totalSec%60).padStart(2,'0');
+    return h+':'+m+':'+s;
+  };
+
+  /* ---------------------------------------------------------------
+   * Lazy/robust ExcelJS loader. The CDN <script> tag at the top of
+   * this file should load it in time, but if it hasn't finished (or
+   * the tag got stripped for any reason), this loads it on demand so
+   * the export button always works rather than silently failing.
+   * ------------------------------------------------------------- */
+  let exceljsLoadPromise = null;
+  function ensureExcelJS() {
+    if (typeof ExcelJS !== 'undefined') return Promise.resolve();
+    if (exceljsLoadPromise) return exceljsLoadPromise;
+    exceljsLoadPromise = new Promise((resolve, reject) => {
+      const check = () => typeof ExcelJS !== 'undefined';
+      if (check()) { resolve(); return; }
+      let scriptEl = document.querySelector('script[data-exceljs-loader]');
+      if (!scriptEl) {
+        scriptEl = document.createElement('script');
+        scriptEl.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
+        scriptEl.setAttribute('data-exceljs-loader', '1');
+        document.head.appendChild(scriptEl);
+      }
+      scriptEl.addEventListener('load', () => {
+        if (check()) resolve(); else reject(new Error('ExcelJS did not initialize'));
+      });
+      scriptEl.addEventListener('error', () => reject(new Error('Failed to load ExcelJS script')));
+      // Poll as a fallback in case the load event fired before listeners attached.
+      let attempts = 0;
+      const poll = setInterval(() => {
+        attempts++;
+        if (check()) { clearInterval(poll); resolve(); }
+        else if (attempts > 40) { clearInterval(poll); }
+      }, 250);
+    });
+    return exceljsLoadPromise;
+  }
+
+  let entries = [];
+  let activeTimer = null; // { task, startTs, reminderMin, nextReminderTs }
+  let tickInterval = null;
+  const key = 'log:' + dateKey();
+  const activeKey = 'active-timer';
+  const reminderSelect = document.getElementById('reminder-select');
+  const reminderBanner = document.getElementById('reminder-banner');
+  const reminderMsg = document.getElementById('reminder-msg');
+  const reminderStopBtn = document.getElementById('reminder-stop-btn');
+  const reminderSnoozeBtn = document.getElementById('reminder-snooze-btn');
+
+  function beep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    } catch (e) { /* audio not available */ }
+  }
+
+  function requestNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }
+
+  function fireDesktopNotification(taskName, elapsedMs) {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification('Still working on this?', {
+          body: `"${taskName}" has been running for ${fmtDuration(elapsedMs)}. Stop it or keep going?`,
+          silent: false
+        });
+      } catch (e) { /* notification failed */ }
+    }
+  }
+
+  const idleEl = document.getElementById('idle-state');
+  const runningEl = document.getElementById('running-state');
+  const categorySelect = document.getElementById('category-select');
+  const taskInput = document.getElementById('task-input');
+  const startBtn = document.getElementById('start-btn');
+  const stopBtn = document.getElementById('stop-btn');
+  const runningTaskEl = document.getElementById('running-task');
+  const runningCatEl = document.getElementById('running-cat');
+  const runningCatLabelEl = document.getElementById('running-cat-label');
+  const runningCatIconSlot = runningCatEl.querySelector('.pt-icon-slot');
+  const timerDisplay = document.getElementById('timer-display');
+  const startTimeLabel = document.getElementById('start-time-label');
+  const logList = document.getElementById('log-list');
+  const emptyState = document.getElementById('empty-state');
+  const todayTotal = document.getElementById('today-total');
+  const copyBtn = document.getElementById('copy-btn');
+  const clearBtn = document.getElementById('clear-btn');
+  const copyConfirm = document.getElementById('copy-confirm');
+
+  document.getElementById('today-label').textContent = '— ' + todayLabel();
+
+  /* ---------------------------------------------------------------
+   * Custom category dropdown
+   * Mirrors state onto the hidden native <select id="category-select">
+   * so the rest of the app logic (value reads, change events, resets)
+   * works exactly as before.
+   * ------------------------------------------------------------- */
+  const catWrap = document.getElementById('category-select-wrap');
+  const catBtn = document.getElementById('category-select-btn');
+  const catIconEl = document.getElementById('category-select-icon');
+  const catLabelEl = document.getElementById('category-select-label');
+  const catChevronEl = document.getElementById('category-select-chevron');
+  const catPanel = document.getElementById('category-select-panel');
+
+  catChevronEl.innerHTML = svgIcon('chevronDown', 16);
+
+  function buildCategoryPanel() {
+    catPanel.innerHTML = '';
+    Array.from(categorySelect.options).forEach(opt => {
+      if (!opt.value) return;
+      const row = document.createElement('div');
+      row.className = 'pt-select-option';
+      row.setAttribute('role', 'option');
+      row.setAttribute('data-value', opt.value);
+      row.innerHTML = svgIcon(CATEGORY_META[opt.value] || 'briefcase', 17) + '<span>' + opt.textContent + '</span>';
+      row.addEventListener('click', () => {
+        selectCategory(opt.value);
+        closeCategoryPanel();
+      });
+      catPanel.appendChild(row);
+    });
+  }
+
+  function selectCategory(value) {
+    categorySelect.value = value;
+    categorySelect.dispatchEvent(new Event('change'));
+    updateCategoryButton();
+    Array.from(catPanel.children).forEach(row => {
+      row.classList.toggle('selected', row.getAttribute('data-value') === value);
+    });
+  }
+
+  function updateCategoryButton() {
+    const value = categorySelect.value;
+    if (value) {
+      catIconEl.innerHTML = svgIcon(CATEGORY_META[value] || 'briefcase', 18);
+      catLabelEl.textContent = value;
+      catBtn.classList.add('has-value');
+    } else {
+      catIconEl.innerHTML = '';
+      catLabelEl.textContent = 'Select a category...';
+      catBtn.classList.remove('has-value');
+    }
+  }
+
+  function resetCategorySelect() {
+    categorySelect.selectedIndex = 0;
+    updateCategoryButton();
+    catBtn.classList.remove('pt-select-error');
+    Array.from(catPanel.children).forEach(row => row.classList.remove('selected'));
+  }
+
+  function openCategoryPanel() {
+    catWrap.classList.add('open');
+    document.addEventListener('click', onDocClickCloseCategory, true);
+  }
+  function closeCategoryPanel() {
+    catWrap.classList.remove('open');
+    document.removeEventListener('click', onDocClickCloseCategory, true);
+  }
+  function onDocClickCloseCategory(e) {
+    if (!catWrap.contains(e.target)) closeCategoryPanel();
+  }
+
+  catBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (catWrap.classList.contains('open')) {
+      closeCategoryPanel();
+    } else {
+      openCategoryPanel();
+    }
+  });
+
+  buildCategoryPanel();
+  updateCategoryButton();
+
+  async function loadEntries() {
+    try {
+      const res = await window.storage.get(key, false);
+      entries = res ? JSON.parse(res.value) : [];
+    } catch (e) {
+      entries = [];
+    }
+    renderLog();
+  }
+
+  async function saveEntries() {
+    try {
+      await window.storage.set(key, JSON.stringify(entries), false);
+    } catch (e) {
+      console.error('Failed to save entries', e);
+    }
+  }
+
+  async function loadActiveTimer() {
+    try {
+      const res = await window.storage.get(activeKey, false);
+      activeTimer = res ? JSON.parse(res.value) : null;
+    } catch (e) {
+      activeTimer = null;
+    }
+    if (activeTimer) {
+      showRunning();
+    }
+  }
+
+  async function saveActiveTimer() {
+    try {
+      if (activeTimer) {
+        await window.storage.set(activeKey, JSON.stringify(activeTimer), false);
+      } else {
+        await window.storage.delete(activeKey, false);
+      }
+    } catch (e) {
+      console.error('Failed to save active timer', e);
+    }
+  }
+
+  let editingTodayIdx = null;
+
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  // Builds the <option> list for the category dropdown used in edit forms.
+  // Falls back to including whatever value is already on the entry, even if
+  // it's not one of the current categories, so nothing gets silently lost.
+  function buildCategoryOptionsHTML(selected) {
+    const cats = Array.from(categorySelect.options).map(o => o.value).filter(Boolean);
+    if (selected && !cats.includes(selected)) cats.push(selected);
+    return cats.map(cat => `<option value="${escapeHtml(cat)}" ${cat === selected ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('');
+  }
+
+  function buildRowDisplayHTML(e, idx) {
+    return `
+      <div style="flex:1; min-width:0;">
+        <div class="pt-row-cat">${escapeHtml(e.category || 'Uncategorized')}</div>
+        <div class="pt-row-task">${escapeHtml(e.task)}</div>
+        <div class="pt-row-time">${fmtTime(e.start)} – ${fmtTime(e.end)}</div>
+      </div>
+      <div class="pt-row-dur">${fmtDuration(e.end - e.start)}</div>
+      <button data-idx="${idx}" class="pt-del-btn edit-btn" title="Edit">${svgIcon('edit', 14)}</button>
+      <button data-idx="${idx}" class="pt-del-btn del-btn" title="Delete">${svgIcon('x', 14)}</button>
+    `;
+  }
+
+  function toTimeInputValue(ts) {
+    const d = new Date(ts);
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  // Edit form lets you change category, task text, date, and start/end time.
+  // Changing the date moves the entry to that day's log on save — no check
+  // is done for overlap with other entries on either the old or new day,
+  // by design, so a correction can always be saved regardless of overlap.
+  function buildEditFormHTML(e, idx, dateStr) {
+    return `
+      <div class="pt-edit-form">
+        <select class="pt-edit-category">${buildCategoryOptionsHTML(e.category)}</select>
+        <input type="text" class="pt-edit-task" value="${escapeHtml(e.task)}" />
+        <div class="pt-edit-row">
+          <div class="pt-edit-time-field">
+            <label>Date</label>
+            <input type="date" class="pt-edit-date" value="${dateStr}" />
+          </div>
+          <div class="pt-edit-time-field">
+            <label>Start</label>
+            <input type="time" class="pt-edit-start" value="${toTimeInputValue(e.start)}" />
+          </div>
+          <div class="pt-edit-time-field">
+            <label>End</label>
+            <input type="time" class="pt-edit-end" value="${toTimeInputValue(e.end)}" />
+          </div>
+        </div>
+        <div class="pt-edit-meta">Changing the date moves this entry to that day's log. An end time earlier than start rolls to the next day.</div>
+        <div class="pt-edit-error"></div>
+        <div class="pt-edit-actions">
+          <button type="button" class="pt-edit-save" data-idx="${idx}">${svgIcon('check', 14)}<span>Save</span></button>
+          <button type="button" class="pt-edit-cancel" data-idx="${idx}">Cancel</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Wires Save/Cancel for an edit form.
+  // scope is 'today' (in-memory `entries` array) or 'history' (the
+  // currently loaded `currentHistoryEntries` array for currentHistoryKey).
+  // dateStr is the entry's original day, used only to prefill the date
+  // input — the actual save always reads the live input values, and will
+  // freely move the entry to a different day if the date was changed,
+  // overwriting nothing else and never blocking on overlapping times.
+  function wireEditForm(row, idx, scope, dateStr) {
+    const saveBtn = row.querySelector('.pt-edit-save');
+    const cancelBtn = row.querySelector('.pt-edit-cancel');
+    const catSel = row.querySelector('.pt-edit-category');
+    const taskInp = row.querySelector('.pt-edit-task');
+    const dateInp = row.querySelector('.pt-edit-date');
+    const startInp = row.querySelector('.pt-edit-start');
+    const endInp = row.querySelector('.pt-edit-end');
+    const errorEl = row.querySelector('.pt-edit-error');
+
+    cancelBtn.addEventListener('click', () => {
+      if (scope === 'today') {
+        editingTodayIdx = null;
+        renderLog();
+      } else {
+        editingHistoryIdx = null;
+        renderHistoryList();
+      }
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      const newCat = catSel.value;
+      const newTask = taskInp.value.trim();
+      const newDateStr = dateInp.value;
+      const newStartStr = startInp.value;
+      const newEndStr = endInp.value;
+
+      if (!newTask) {
+        taskInp.style.borderColor = 'var(--red)';
+        errorEl.textContent = 'Enter a task description.';
+        return;
+      }
+      if (!newDateStr) {
+        errorEl.textContent = 'Pick a date.';
+        return;
+      }
+      if (!newStartStr || !newEndStr) {
+        errorEl.textContent = 'Fill in both start and end time.';
+        return;
+      }
+      const newStart = new Date(newDateStr + 'T' + newStartStr).getTime();
+      let newEnd = new Date(newDateStr + 'T' + newEndStr).getTime();
+      if (isNaN(newStart) || isNaN(newEnd)) {
+        errorEl.textContent = 'Invalid date or time.';
+        return;
+      }
+      // An end time earlier than start time means the entry runs past
+      // midnight (e.g. 10:54 PM start, 1:03 AM end) — roll it to the next
+      // day instead of blocking the save.
+      if (newEnd <= newStart) {
+        newEnd += 24 * 60 * 60 * 1000;
+      }
+      // Intentionally no overlap check against other entries — a save here
+      // always goes through, even onto a day/time range that overlaps an
+      // existing entry, so corrections are never blocked.
+      errorEl.textContent = '';
+      taskInp.style.borderColor = '';
+      saveBtn.disabled = true;
+
+      const oldKey = scope === 'today' ? key : currentHistoryKey;
+      const newKey = 'log:' + newDateStr;
+      const updatedEntry = { task: newTask, category: newCat, start: newStart, end: newEnd };
+
+      if (newKey === oldKey) {
+        // Same day — update the record in place.
+        if (scope === 'today') {
+          entries[idx] = updatedEntry;
+          await saveEntries();
+          editingTodayIdx = null;
+          renderLog();
+        } else {
+          currentHistoryEntries[idx] = updatedEntry;
+          try {
+            await window.storage.set(currentHistoryKey, JSON.stringify(currentHistoryEntries), false);
+          } catch (e) {
+            console.error('Failed to save edited history entry', e);
+          }
+          editingHistoryIdx = null;
+          renderHistoryList();
+          if (currentBreakdownRange === 'weekly') renderBreakdown('weekly');
+        }
+        return;
+      }
+
+      // Date changed — remove from the old day, add to the new day.
+      if (scope === 'today') {
+        entries.splice(idx, 1);
+        editingTodayIdx = null;
+        await saveEntries();
+      } else {
+        currentHistoryEntries.splice(idx, 1);
+        editingHistoryIdx = null;
+        try {
+          await window.storage.set(currentHistoryKey, JSON.stringify(currentHistoryEntries), false);
+        } catch (e) {
+          console.error('Failed to remove entry from old day', e);
+        }
+      }
+
+      if (newKey === key) {
+        entries.unshift(updatedEntry);
+        await saveEntries();
+      } else if (newKey === currentHistoryKey) {
+        currentHistoryEntries.push(updatedEntry);
+        try {
+          await window.storage.set(currentHistoryKey, JSON.stringify(currentHistoryEntries), false);
+        } catch (e) {
+          console.error('Failed to add entry to new day', e);
+        }
+      } else {
+        let destEntries = [];
+        try {
+          const r = await window.storage.get(newKey, false);
+          destEntries = r ? JSON.parse(r.value) : [];
+        } catch (e) { destEntries = []; }
+        destEntries.push(updatedEntry);
+        try {
+          await window.storage.set(newKey, JSON.stringify(destEntries), false);
+        } catch (e) {
+          console.error('Failed to add entry to new day', e);
+        }
+        addHistorySelectOption(newKey);
+      }
+
+      renderLog();
+      renderHistoryList();
+      if (currentBreakdownRange === 'weekly') renderBreakdown('weekly');
+    });
+  }
+
+  function renderLog() {
+    logList.innerHTML = '';
+    if (entries.length === 0) {
+      emptyState.style.display = 'block';
+      logList.style.display = 'none';
+    } else {
+      emptyState.style.display = 'none';
+      logList.style.display = 'block';
+      entries.forEach((e, idx) => {
+        const row = document.createElement('div');
+        row.className = 'pt-row' + (idx % 2 === 1 ? ' alt' : '');
+        if (editingTodayIdx === idx) {
+          row.classList.add('pt-row-editing');
+          row.innerHTML = buildEditFormHTML(e, idx, key.replace('log:', ''));
+          logList.appendChild(row);
+          wireEditForm(row, idx, 'today', key.replace('log:', ''));
+        } else {
+          row.innerHTML = buildRowDisplayHTML(e, idx);
+          logList.appendChild(row);
+        }
+      });
+      logList.querySelectorAll('.del-btn').forEach(btn => {
+        btn.addEventListener('click', async (ev) => {
+          const idx = parseInt(ev.currentTarget.getAttribute('data-idx'));
+          const [removed] = entries.splice(idx, 1);
+          if (editingTodayIdx === idx) editingTodayIdx = null;
+          else if (editingTodayIdx !== null && idx < editingTodayIdx) editingTodayIdx -= 1;
+          await saveEntries();
+          renderLog();
+          if (removed) await trashEntries([removed], key);
+        });
+      });
+      logList.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', (ev) => {
+          const idx = parseInt(ev.currentTarget.getAttribute('data-idx'));
+          editingTodayIdx = idx;
+          renderLog();
+        });
+      });
+    }
+    const totalMs = entries.reduce((sum, e) => sum + (e.end - e.start), 0);
+    todayTotal.textContent = fmtDuration(totalMs);
+    renderBreakdown(currentBreakdownRange);
+  }
+
+  function showRunning() {
+    idleEl.style.display = 'none';
+    runningEl.style.display = 'block';
+    runningTaskEl.textContent = activeTimer.task;
+    runningCatLabelEl.textContent = activeTimer.category || 'Uncategorized';
+    runningCatIconSlot.innerHTML = svgIcon(CATEGORY_META[activeTimer.category] || 'briefcase', 12);
+    startTimeLabel.textContent = fmtTime(activeTimer.startTs);
+    if (activeTimer.reminderMin) {
+      reminderSelect.value = String(activeTimer.reminderMin);
+    }
+    reminderBanner.style.display = 'none';
+    tick();
+    if (tickInterval) clearInterval(tickInterval);
+    tickInterval = setInterval(tick, 1000);
+  }
+
+  function showIdle() {
+    idleEl.style.display = 'block';
+    runningEl.style.display = 'none';
+    reminderBanner.style.display = 'none';
+    if (tickInterval) clearInterval(tickInterval);
+    taskInput.value = '';
+    resetCategorySelect();
+  }
+
+  async function scheduleNextReminder() {
+    const mins = parseInt(reminderSelect.value);
+    if (!activeTimer) return;
+    activeTimer.reminderMin = mins;
+    activeTimer.nextReminderTs = mins > 0 ? Date.now() + mins * 60000 : null;
+    await saveActiveTimer();
+  }
+
+  function tick() {
+    if (!activeTimer) return;
+    const elapsed = Date.now() - activeTimer.startTs;
+    timerDisplay.textContent = fmtStopwatch(elapsed);
+
+    if (activeTimer.nextReminderTs && Date.now() >= activeTimer.nextReminderTs && reminderBanner.style.display === 'none') {
+      reminderMsg.textContent = `"${activeTimer.task}" has been running for ${fmtDuration(elapsed)}.`;
+      reminderBanner.style.display = 'block';
+      beep();
+      fireDesktopNotification(activeTimer.task, elapsed);
+    }
+  }
+
+  reminderSelect.addEventListener('change', async () => {
+    await scheduleNextReminder();
+  });
+
+  reminderStopBtn.addEventListener('click', () => {
+    stopBtn.click();
+  });
+
+  reminderSnoozeBtn.addEventListener('click', async () => {
+    reminderBanner.style.display = 'none';
+    await scheduleNextReminder();
+  });
+
+  startBtn.addEventListener('click', async () => {
+    const task = taskInput.value.trim();
+    const category = categorySelect.value;
+    if (!category) {
+      catBtn.classList.add('pt-select-error');
+      return;
+    }
+    if (!task) {
+      taskInput.style.borderColor = '#D7263D';
+      taskInput.placeholder = 'Type a task first...';
+      return;
+    }
+    requestNotificationPermission();
+    const mins = parseInt(reminderSelect.value) || 30;
+    const startTs = Date.now();
+    activeTimer = {
+      task,
+      category,
+      startTs,
+      reminderMin: mins,
+      nextReminderTs: mins > 0 ? startTs + mins * 60000 : null
+    };
+    await saveActiveTimer();
+    showRunning();
+  });
+
+  stopBtn.addEventListener('click', async () => {
+    if (!activeTimer) return;
+    const endTs = Date.now();
+    entries.unshift({ task: activeTimer.task, category: activeTimer.category, start: activeTimer.startTs, end: endTs });
+    if (editingTodayIdx !== null) editingTodayIdx += 1;
+    await saveEntries();
+    activeTimer = null;
+    await saveActiveTimer();
+    renderLog();
+    showIdle();
+  });
+
+  copyBtn.addEventListener('click', () => {
+    if (entries.length === 0) return;
+    const sorted = [...entries].sort((a,b) => a.start - b.start);
+    const lines = sorted.map(e => `${fmtTime(e.start)}–${fmtTime(e.end)} | ${e.category || 'Uncategorized'} | ${e.task} | ${fmtDuration(e.end-e.start)}`);
+    const text = todayLabel() + '\n' + lines.join('\n') + '\nTotal: ' + todayTotal.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      copyConfirm.style.display = 'block';
+      setTimeout(() => copyConfirm.style.display = 'none', 1500);
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      copyConfirm.style.display = 'block';
+      setTimeout(() => copyConfirm.style.display = 'none', 1500);
+    });
+  });
+
+  clearBtn.addEventListener('click', async () => {
+    if (entries.length === 0) return;
+    if (!confirm("Clear all of today's logged entries? They'll be moved to Trash and can be restored from there.")) return;
+    const cleared = entries;
+    entries = [];
+    editingTodayIdx = null;
+    await saveEntries();
+    renderLog();
+    await trashEntries(cleared, key);
+  });
+
+  taskInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') startBtn.click();
+  });
+  taskInput.addEventListener('input', () => {
+    taskInput.style.borderColor = '';
+  });
+  categorySelect.addEventListener('change', () => {
+    catBtn.classList.remove('pt-select-error');
+  });
+
+  /* ---------------------------------------------------------------
+   * Manual entry
+   * Lets someone log a task after the fact — including for a past
+   * date — without running the live timer. Writes straight to the
+   * per-day storage key, same shape as a stopped timer entry.
+   * ------------------------------------------------------------- */
+  const manualToggleBtn = document.getElementById('manual-entry-toggle');
+  const manualPanel = document.getElementById('manual-entry-panel');
+  const manualCategorySelect = document.getElementById('manual-category-select');
+  const manualTaskInput = document.getElementById('manual-task-input');
+  const manualDateInput = document.getElementById('manual-date-input');
+  const manualStartInput = document.getElementById('manual-start-input');
+  const manualEndInput = document.getElementById('manual-end-input');
+  const manualErrorEl = document.getElementById('manual-error');
+  const manualAddBtn = document.getElementById('manual-add-btn');
+  const manualCancelBtn = document.getElementById('manual-cancel-btn');
+
+  Array.from(categorySelect.options).forEach(opt => {
+    manualCategorySelect.appendChild(opt.cloneNode(true));
+  });
+
+  function resetManualForm() {
+    manualCategorySelect.selectedIndex = 0;
+    manualTaskInput.value = '';
+    manualDateInput.value = toDateInputValue(new Date());
+    manualStartInput.value = '';
+    manualEndInput.value = '';
+    manualErrorEl.textContent = '';
+  }
+
+  function openManualPanel() {
+    manualPanel.classList.add('open');
+    manualToggleBtn.textContent = '– Add entry manually';
+    resetManualForm();
+  }
+  function closeManualPanel() {
+    manualPanel.classList.remove('open');
+    manualToggleBtn.textContent = '+ Add entry manually';
+    manualErrorEl.textContent = '';
+  }
+
+  manualToggleBtn.addEventListener('click', () => {
+    if (manualPanel.classList.contains('open')) closeManualPanel();
+    else openManualPanel();
+  });
+  manualCancelBtn.addEventListener('click', closeManualPanel);
+
+  function addHistorySelectOption(k) {
+    if (k === key) return;
+    const exists = Array.from(historySelect.options).some(o => o.value === k);
+    if (exists) return;
+    const opt = document.createElement('option');
+    opt.value = k;
+    opt.textContent = fmtDateFromKey(k);
+    const rest = Array.from(historySelect.options).slice(1); // skip placeholder
+    let inserted = false;
+    for (let i = 0; i < rest.length; i++) {
+      if (k > rest[i].value) {
+        historySelect.insertBefore(opt, rest[i]);
+        inserted = true;
+        break;
+      }
+    }
+    if (!inserted) historySelect.appendChild(opt);
+  }
+
+  manualAddBtn.addEventListener('click', async () => {
+    const category = manualCategorySelect.value;
+    const task = manualTaskInput.value.trim();
+    const dateStr = manualDateInput.value;
+    const startStr = manualStartInput.value;
+    const endStr = manualEndInput.value;
+
+    if (!category) { manualErrorEl.textContent = 'Pick a category.'; return; }
+    if (!task) { manualErrorEl.textContent = 'Enter a task description.'; return; }
+    if (!dateStr || !startStr || !endStr) { manualErrorEl.textContent = 'Fill in date, start, and end time.'; return; }
+
+    const start = new Date(dateStr + 'T' + startStr).getTime();
+    let end = new Date(dateStr + 'T' + endStr).getTime();
+    if (isNaN(start) || isNaN(end)) { manualErrorEl.textContent = 'Invalid date or time.'; return; }
+    // An end time earlier than start time means the entry runs past
+    // midnight — roll it to the next day instead of blocking the save.
+    if (end <= start) {
+      end += 24 * 60 * 60 * 1000;
+    }
+
+    manualAddBtn.disabled = true;
+    const entry = { task, category, start, end };
+    const k = 'log:' + dateStr;
+
+    try {
+      if (k === key) {
+        entries.unshift(entry);
+        if (editingTodayIdx !== null) editingTodayIdx += 1;
+        await saveEntries();
+        renderLog();
+      } else {
+        let dayEntries = [];
+        try {
+          const r = await window.storage.get(k, false);
+          dayEntries = r ? JSON.parse(r.value) : [];
+        } catch (e) { dayEntries = []; }
+        dayEntries.push(entry);
+        await window.storage.set(k, JSON.stringify(dayEntries), false);
+        addHistorySelectOption(k);
+        if (historySelect.value === k) {
+          historySelect.dispatchEvent(new Event('change'));
+        }
+        if (currentBreakdownRange === 'weekly') {
+          renderBreakdown('weekly');
+        }
+      }
+      closeManualPanel();
+    } catch (e) {
+      console.error('Failed to add manual entry', e);
+      manualErrorEl.textContent = 'Failed to save entry. Try again.';
+    } finally {
+      manualAddBtn.disabled = false;
+    }
+  });
+
+  /* ---------------------------------------------------------------
+   * Category breakdown (donut chart)
+   * ------------------------------------------------------------- */
+  let currentBreakdownRange = 'daily';
+  const breakdownDonut = document.getElementById('breakdown-donut');
+  const breakdownDonutWrap = document.getElementById('breakdown-donut-wrap');
+  const breakdownTotalEl = document.getElementById('breakdown-total');
+  const breakdownPeriodLabelEl = document.getElementById('breakdown-period-label');
+  const breakdownLegendEl = document.getElementById('breakdown-legend');
+  const breakdownEmptyEl = document.getElementById('breakdown-empty');
+  const breakdownChartEl = document.getElementById('breakdown-chart');
+
+  function computeCategoryTotals(entriesArr) {
+    const totals = {};
+    entriesArr.forEach(e => {
+      const cat = e.category || 'Uncategorized';
+      totals[cat] = (totals[cat] || 0) + (e.end - e.start);
+    });
+    return totals;
+  }
+
+  async function computeWeeklyTotals() {
+    const now = new Date();
+    const start = new Date(now);
+    start.setDate(now.getDate() - now.getDay()); // Sunday start, matches export presets
+    const startStr = toDateInputValue(start);
+    const endStr = toDateInputValue(now);
+    const totals = {};
+    try {
+      const res = await window.storage.list('log:', false);
+      const allKeys = (res && res.keys) ? res.keys : [];
+      const inRange = allKeys.filter(k => {
+        const d = k.replace('log:', '');
+        return d >= startStr && d <= endStr;
+      });
+      for (const k of inRange) {
+        let dayEntries = [];
+        try {
+          const r = await window.storage.get(k, false);
+          dayEntries = r ? JSON.parse(r.value) : [];
+        } catch (e) { dayEntries = []; }
+        dayEntries.forEach(e => {
+          const cat = e.category || 'Uncategorized';
+          totals[cat] = (totals[cat] || 0) + (e.end - e.start);
+        });
+      }
+    } catch (e) {
+      console.error('Failed to compute weekly totals', e);
+    }
+    return totals;
+  }
+
+  async function renderBreakdown(range) {
+    currentBreakdownRange = range;
+    let totals, periodLabel;
+    if (range === 'weekly') {
+      totals = await computeWeeklyTotals();
+      periodLabel = 'This week';
+    } else {
+      totals = computeCategoryTotals(entries);
+      periodLabel = 'Today';
+    }
+
+    const cats = Object.keys(totals).filter(c => totals[c] > 0).sort((a, b) => totals[b] - totals[a]);
+    const totalMs = cats.reduce((sum, c) => sum + totals[c], 0);
+
+    breakdownPeriodLabelEl.textContent = periodLabel;
+    breakdownTotalEl.textContent = totalMs > 0 ? fmtDuration(totalMs) : '0m';
+
+    if (cats.length === 0 || totalMs === 0) {
+      breakdownDonut.innerHTML = '';
+      breakdownLegendEl.innerHTML = '';
+      breakdownChartEl.style.display = 'none';
+      breakdownEmptyEl.style.display = 'block';
+      return;
+    }
+    breakdownChartEl.style.display = 'flex';
+    breakdownEmptyEl.style.display = 'none';
+
+    const CX = 100, CY = 100, R = 80, SW = 26;
+    const circumference = 2 * Math.PI * R;
+    let cumulative = 0;
+    let svgParts = `<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="var(--hairline)" stroke-width="${SW}"/>`;
+    cats.forEach((cat, i) => {
+      const frac = totals[cat] / totalMs;
+      const segLen = frac * circumference;
+      const color = CATEGORY_COLORS[cat] || '#5c5c58';
+      const dashoffset = -cumulative;
+      svgParts += `<circle class="pt-donut-seg" data-cat="${escapeHtml(cat)}" cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${color}" stroke-width="${SW}" stroke-dasharray="${segLen} ${circumference - segLen}" stroke-dashoffset="${dashoffset}" transform="rotate(-90 ${CX} ${CY})"/>`;
+      cumulative += segLen;
+    });
+    breakdownDonut.innerHTML = svgParts;
+
+    breakdownLegendEl.innerHTML = cats.map(cat => {
+      const color = CATEGORY_COLORS[cat] || '#5c5c58';
+      const pct = Math.round((totals[cat] / totalMs) * 100);
+      const iconName = CATEGORY_META[cat] || 'briefcase';
+      return `<div class="pt-legend-row" data-cat="${escapeHtml(cat)}">
+        <span class="pt-legend-dot" style="background:${color}"></span>
+        ${svgIcon(iconName, 15)}
+        <span class="pt-legend-name">${escapeHtml(cat)}</span>
+        <span class="pt-legend-pct">${pct}%</span>
+        <span class="pt-legend-hours">${fmtDuration(totals[cat])}</span>
+      </div>`;
+    }).join('');
+
+    // Hover a legend row to highlight its donut segment.
+    breakdownLegendEl.querySelectorAll('.pt-legend-row').forEach(row => {
+      row.addEventListener('mouseenter', () => {
+        breakdownDonutWrap.classList.add('has-hover');
+        const cat = row.getAttribute('data-cat');
+        breakdownDonut.querySelectorAll('.pt-donut-seg').forEach(seg => {
+          seg.classList.toggle('hovered', seg.getAttribute('data-cat') === cat);
+        });
+      });
+      row.addEventListener('mouseleave', () => {
+        breakdownDonutWrap.classList.remove('has-hover');
+      });
+    });
+  }
+
+  document.querySelectorAll('.pt-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pt-toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderBreakdown(btn.getAttribute('data-range'));
+    });
+  });
+
+  loadEntries();
+  loadActiveTimer();
+  loadHistory();
+
+  const historySelect = document.getElementById('history-select');
+  const historyList = document.getElementById('history-list');
+  const historyEmpty = document.getElementById('history-empty');
+  const historyTotal = document.getElementById('history-total');
+
+  function fmtDateFromKey(k) {
+    const datePart = k.replace('log:', '');
+    const [y, m, d] = datePart.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  async function loadHistory() {
+    try {
+      const res = await window.storage.list('log:', false);
+      if (!res || !res.keys) return;
+      const todayKey = key;
+      const keys = res.keys.filter(k => k !== todayKey).sort().reverse();
+      keys.forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = fmtDateFromKey(k);
+        historySelect.appendChild(opt);
+      });
+    } catch (e) {
+      console.error('Failed to load history list', e);
+    }
+  }
+
+  let currentHistoryKey = null;
+  let currentHistoryEntries = []; // reference to the loaded day's entries array (unsorted, matches storage order)
+  let editingHistoryIdx = null;   // index into currentHistoryEntries, NOT into the sorted display order
+
+  function buildHistoryRowDisplayHTML(e, idx) {
+    return `
+      <div style="flex:1; min-width:0;">
+        <div class="pt-row-cat">${escapeHtml(e.category || 'Uncategorized')}</div>
+        <div class="pt-row-task">${escapeHtml(e.task)}</div>
+        <div class="pt-row-time">${fmtTime(e.start)} – ${fmtTime(e.end)}</div>
+      </div>
+      <div class="pt-row-dur">${fmtDuration(e.end - e.start)}</div>
+      <button data-idx="${idx}" class="pt-del-btn edit-btn" title="Edit">${svgIcon('edit', 14)}</button>
+    `;
+  }
+
+  function renderHistoryList() {
+    historyList.innerHTML = '';
+    if (!currentHistoryKey || currentHistoryEntries.length === 0) {
+      historyList.style.display = 'none';
+      historyTotal.style.display = 'none';
+      historyEmpty.style.display = currentHistoryKey ? 'block' : 'none';
+      return;
+    }
+    historyEmpty.style.display = 'none';
+    historyList.style.display = 'block';
+    historyTotal.style.display = 'block';
+
+    // Sort for display, but keep each row tagged with its real index into
+    // currentHistoryEntries so edits/saves hit the right record in storage.
+    const indexed = currentHistoryEntries.map((e, i) => ({ e, i }));
+    indexed.sort((a, b) => a.e.start - b.e.start);
+
+    indexed.forEach((item, pos) => {
+      const row = document.createElement('div');
+      row.className = 'pt-row' + (pos % 2 === 1 ? ' alt' : '');
+      if (editingHistoryIdx === item.i) {
+        row.classList.add('pt-row-editing');
+        row.innerHTML = buildEditFormHTML(item.e, item.i, currentHistoryKey.replace('log:', ''));
+        historyList.appendChild(row);
+        wireEditForm(row, item.i, 'history', currentHistoryKey.replace('log:', ''));
+      } else {
+        row.innerHTML = buildHistoryRowDisplayHTML(item.e, item.i);
+        historyList.appendChild(row);
+      }
+    });
+
+    historyList.querySelectorAll('.edit-btn').forEach(btn => {
+      btn.addEventListener('click', (ev) => {
+        editingHistoryIdx = parseInt(ev.currentTarget.getAttribute('data-idx'));
+        renderHistoryList();
+      });
+    });
+
+    const totalMs = currentHistoryEntries.reduce((sum, e) => sum + (e.end - e.start), 0);
+    historyTotal.textContent = 'Total ' + fmtDuration(totalMs);
+    historyTotal.style.display = 'block';
+  }
+
+  historySelect.addEventListener('change', async () => {
+    const k = historySelect.value;
+    editingHistoryIdx = null;
+    if (!k) {
+      currentHistoryKey = null;
+      currentHistoryEntries = [];
+      renderHistoryList();
+      return;
+    }
+    let dayEntries = [];
+    try {
+      const res = await window.storage.get(k, false);
+      dayEntries = res ? JSON.parse(res.value) : [];
+    } catch (e) {
+      dayEntries = [];
+    }
+    currentHistoryKey = k;
+    currentHistoryEntries = dayEntries;
+    renderHistoryList();
+  });
+
+  /* ---------------------------------------------------------------
+   * Trash / recovery
+   * Deleting a single entry, or clearing today's whole log, moves
+   * entries here instead of discarding them outright. Items are kept
+   * for 30 days (auto-purged after) or until permanently removed /
+   * restored. Restoring writes the entry back into whichever day's
+   * log it came from, not necessarily today's.
+   * ------------------------------------------------------------- */
+  const TRASH_KEY = 'trash';
+  const TRASH_RETENTION_DAYS = 30;
+  let trash = [];
+
+  const trashListEl = document.getElementById('trash-list');
+  const trashEmptyEl = document.getElementById('trash-empty');
+  const trashCountEl = document.getElementById('trash-count');
+  const emptyTrashBtn = document.getElementById('empty-trash-btn');
+
+  function genTrashId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function fmtRelativeTime(ts) {
+    const diffMs = Date.now() - ts;
+    const mins = Math.round(diffMs / 60000);
+    if (mins < 1) return 'just now';
+    if (mins < 60) return mins + 'm ago';
+    const hrs = Math.round(mins / 60);
+    if (hrs < 24) return hrs + 'h ago';
+    const days = Math.round(hrs / 24);
+    return days + 'd ago';
+  }
+
+  async function saveTrash() {
+    try {
+      await window.storage.set(TRASH_KEY, JSON.stringify(trash), false);
+    } catch (e) {
+      console.error('Failed to save trash', e);
+    }
+  }
+
+  async function loadTrash() {
+    try {
+      const res = await window.storage.get(TRASH_KEY, false);
+      trash = res ? JSON.parse(res.value) : [];
+    } catch (e) {
+      trash = [];
+    }
+    const cutoff = Date.now() - TRASH_RETENTION_DAYS * 86400000;
+    const before = trash.length;
+    trash = trash.filter(t => t.deletedAt >= cutoff);
+    if (trash.length !== before) await saveTrash();
+    renderTrash();
+  }
+
+  // Moves one or more entries (from a given day's log key) into trash.
+  async function trashEntries(entriesArr, sourceKey) {
+    if (!entriesArr || entriesArr.length === 0) return;
+    const now = Date.now();
+    entriesArr.forEach(e => {
+      trash.unshift({
+        id: genTrashId(),
+        task: e.task,
+        category: e.category,
+        start: e.start,
+        end: e.end,
+        sourceKey,
+        deletedAt: now
+      });
+    });
+    await saveTrash();
+    renderTrash();
+  }
+
+  function renderTrash() {
+    trashListEl.innerHTML = '';
+    if (trash.length === 0) {
+      trashListEl.style.display = 'none';
+      trashEmptyEl.style.display = 'block';
+      emptyTrashBtn.style.display = 'none';
+      trashCountEl.textContent = '';
+      return;
+    }
+    trashEmptyEl.style.display = 'none';
+    trashListEl.style.display = 'block';
+    emptyTrashBtn.style.display = 'inline-flex';
+    trashCountEl.textContent = '— ' + trash.length;
+
+    trash.forEach((t, idx) => {
+      const row = document.createElement('div');
+      row.className = 'pt-row' + (idx % 2 === 1 ? ' alt' : '');
+      row.innerHTML = `
+        <div style="flex:1; min-width:0;">
+          <div class="pt-row-cat">${escapeHtml(t.category || 'Uncategorized')}</div>
+          <div class="pt-row-task">${escapeHtml(t.task)}</div>
+          <div class="pt-row-time">${fmtDateFromKey(t.sourceKey)} · ${fmtTime(t.start)}–${fmtTime(t.end)} · deleted ${fmtRelativeTime(t.deletedAt)}</div>
+        </div>
+        <div class="pt-row-dur">${fmtDuration(t.end - t.start)}</div>
+        <button data-id="${t.id}" class="pt-del-btn restore-btn" title="Restore">${svgIcon('restore', 14)}</button>
+        <button data-id="${t.id}" class="pt-del-btn purge-btn" title="Delete forever">${svgIcon('trash', 14)}</button>
+      `;
+      trashListEl.appendChild(row);
+    });
+
+    trashListEl.querySelectorAll('.restore-btn').forEach(btn => {
+      btn.addEventListener('click', async (ev) => {
+        const id = ev.currentTarget.getAttribute('data-id');
+        await restoreFromTrash(id);
+      });
+    });
+    trashListEl.querySelectorAll('.purge-btn').forEach(btn => {
+      btn.addEventListener('click', async (ev) => {
+        const id = ev.currentTarget.getAttribute('data-id');
+        if (!confirm('Permanently delete this entry? This cannot be undone.')) return;
+        trash = trash.filter(t => t.id !== id);
+        await saveTrash();
+        renderTrash();
+      });
+    });
+  }
+
+  async function restoreFromTrash(id) {
+    const item = trash.find(t => t.id === id);
+    if (!item) return;
+    const restored = { task: item.task, category: item.category, start: item.start, end: item.end };
+
+    if (item.sourceKey === key) {
+      entries.unshift(restored);
+      if (editingTodayIdx !== null) editingTodayIdx += 1;
+      await saveEntries();
+      renderLog();
+    } else {
+      let dayEntries = [];
+      try {
+        const r = await window.storage.get(item.sourceKey, false);
+        dayEntries = r ? JSON.parse(r.value) : [];
+      } catch (e) { dayEntries = []; }
+      dayEntries.push(restored);
+      try {
+        await window.storage.set(item.sourceKey, JSON.stringify(dayEntries), false);
+      } catch (e) {
+        console.error('Failed to restore entry', e);
+      }
+      addHistorySelectOption(item.sourceKey);
+      if (historySelect.value === item.sourceKey) {
+        currentHistoryKey = item.sourceKey;
+        currentHistoryEntries = dayEntries;
+        renderHistoryList();
+      }
+      if (currentBreakdownRange === 'weekly') renderBreakdown('weekly');
+    }
+
+    trash = trash.filter(t => t.id !== id);
+    await saveTrash();
+    renderTrash();
+  }
+
+  emptyTrashBtn.addEventListener('click', async () => {
+    if (trash.length === 0) return;
+    if (!confirm(`Permanently delete all ${trash.length} item(s) in trash? This cannot be undone.`)) return;
+    trash = [];
+    await saveTrash();
+    renderTrash();
+  });
+
+  loadTrash();
+
+  // ---- Export to Excel ----
+  const exportStart = document.getElementById('export-start');
+  const exportEnd = document.getElementById('export-end');
+  const exportBtn = document.getElementById('export-btn');
+  const exportStatus = document.getElementById('export-status');
+  const presetBtns = document.querySelectorAll('.pt-preset-btn');
+
+  function toDateInputValue(d) {
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+
+  presetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      presetBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const now = new Date();
+      let start, end;
+      const preset = btn.getAttribute('data-preset');
+      if (preset === 'today') {
+        start = end = now;
+      } else if (preset === 'week') {
+        const day = now.getDay();
+        start = new Date(now); start.setDate(now.getDate() - day);
+        end = now;
+      } else if (preset === 'month') {
+        start = new Date(now.getFullYear(), now.getMonth(), 1);
+        end = now;
+      } else if (preset === 'year') {
+        start = new Date(now.getFullYear(), 0, 1);
+        end = now;
+      }
+      exportStart.value = toDateInputValue(start);
+      exportEnd.value = toDateInputValue(end);
+    });
+  });
+
+  exportBtn.addEventListener('click', async () => {
+    const startVal = exportStart.value;
+    const endVal = exportEnd.value;
+    if (!startVal || !endVal) {
+      exportStatus.textContent = 'Pick a start and end date first.';
+      exportStatus.style.color = 'var(--red)';
+      return;
+    }
+
+    exportBtn.disabled = true;
+    exportStatus.style.color = 'var(--gray)';
+    exportStatus.textContent = 'Preparing export...';
+
+    try {
+      await ensureExcelJS();
+    } catch (e) {
+      console.error('ExcelJS failed to load', e);
+      exportStatus.textContent = 'Export library failed to load. Check your connection and try again.';
+      exportStatus.style.color = 'var(--red)';
+      exportBtn.disabled = false;
+      return;
+    }
+
+    exportStatus.textContent = 'Gathering entries...';
+
+    try {
+      const res = await window.storage.list('log:', false);
+      const allKeys = (res && res.keys) ? res.keys : [];
+      const inRange = allKeys.filter(k => {
+        const d = k.replace('log:', '');
+        return d >= startVal && d <= endVal;
+      }).sort();
+
+      if (inRange.length === 0) {
+        exportStatus.textContent = 'No logged entries in that date range.';
+        exportStatus.style.color = 'var(--red)';
+        exportBtn.disabled = false;
+        return;
+      }
+
+      const rows = [];
+      let grandTotalMs = 0;
+      for (const k of inRange) {
+        let dayEntries = [];
+        try {
+          const r = await window.storage.get(k, false);
+          dayEntries = r ? JSON.parse(r.value) : [];
+        } catch (e) { dayEntries = []; }
+        const dateStr = k.replace('log:', '');
+        const sorted = [...dayEntries].sort((a,b) => a.start - b.start);
+        sorted.forEach(e => {
+          const durMs = e.end - e.start;
+          grandTotalMs += durMs;
+          rows.push({
+            date: dateStr,
+            timeStamp: `${fmtTime(e.start)}–${fmtTime(e.end)}`,
+            category: e.category || 'Uncategorized',
+            task: e.task,
+            minutes: Math.round(durMs / 60000)
+          });
+        });
+      }
+
+      const workbook = new ExcelJS.Workbook();
+      const sheet = workbook.addWorksheet('Task Log');
+
+      sheet.columns = [
+        { header: 'Date', key: 'date', width: 14 },
+        { header: 'Time Stamp', key: 'timeStamp', width: 20 },
+        { header: 'Category', key: 'category', width: 26 },
+        { header: 'Task Description', key: 'task', width: 50 },
+        { header: 'Total Minutes', key: 'minutes', width: 14 }
+      ];
+
+      const headerRow = sheet.getRow(1);
+      headerRow.eachCell(cell => {
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F2A44' } };
+        cell.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
+        cell.alignment = { vertical: 'middle', horizontal: 'left' };
+        cell.border = { bottom: { style: 'thin', color: { argb: 'FFCCCCCC' } } };
+      });
+      headerRow.height = 20;
+
+      const paleBlue = 'FFEAF1FB';
+      const paleWhite = 'FFFFFFFF';
+      const thinGrayBorder = { style: 'thin', color: { argb: 'FFE0E0E0' } };
+
+      rows.forEach((r, idx) => {
+        const row = sheet.addRow(r);
+        const fillColor = idx % 2 === 0 ? paleWhite : paleBlue;
+        row.eachCell(cell => {
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: fillColor } };
+          cell.border = { top: thinGrayBorder, bottom: thinGrayBorder, left: thinGrayBorder, right: thinGrayBorder };
+          cell.font = { size: 10.5 };
+          cell.alignment = { vertical: 'middle', wrapText: true };
+        });
+        row.getCell('minutes').numFmt = '0';
+        row.getCell('minutes').alignment = { horizontal: 'right', vertical: 'middle' };
+      });
+
+      const grandTotalMinutes = Math.round(grandTotalMs / 60000);
+      const totalRow = sheet.addRow({ date: '', timeStamp: '', category: '', task: 'TOTAL', minutes: grandTotalMinutes });
+      totalRow.eachCell(cell => {
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEDEDED' } };
+        cell.font = { bold: true, size: 10.5 };
+        cell.border = { top: { style: 'thin', color: { argb: 'FF999999' } } };
+      });
+      totalRow.getCell('task').alignment = { horizontal: 'right' };
+      totalRow.getCell('minutes').numFmt = '0';
+      totalRow.getCell('minutes').alignment = { horizontal: 'right', vertical: 'middle' };
+
+      sheet.views = [{ state: 'frozen', ySplit: 1 }];
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Task_Log_${startVal}_to_${endVal}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      exportStatus.textContent = `Downloaded ${rows.length} entries (${grandTotalMinutes} min total).`;
+      exportStatus.style.color = 'var(--red)';
+    } catch (e) {
+      console.error('Export failed', e);
+      exportStatus.textContent = 'Export failed. Please try again.';
+      exportStatus.style.color = 'var(--red)';
+    } finally {
+      exportBtn.disabled = false;
+    }
+  });
+
+  // Default export range to today
+  (function initExportDates() {
+    const todayStr = toDateInputValue(new Date());
+    exportStart.value = todayStr;
+    exportEnd.value = todayStr;
+  })();
+})();
+</script>
+</body>
+</html>
